@@ -12,6 +12,10 @@ class TicketViewModel(private val repository: TicketRepository) : ViewModel() {
 
     val todosLosTickets: Flow<List<Ticket>> = repository.todosLosTickets
 
+    init {
+        viewModelScope.launch { repository.refrescar() }
+    }
+
     fun insertarTicket(ticket: Ticket) {
         viewModelScope.launch {
             repository.insertarTicket(ticket)
