@@ -16,15 +16,8 @@ class UsuarioViewModel(private val repository: UsuarioRepository) : ViewModel() 
     val listaResponsables: Flow<List<Usuario>> = repository.obtenerResponsables()
 
     suspend fun registrarUsuario(nombre: String, correo: String, contrasena: String, rol: String): Boolean {
-        val existe = repository.buscarPorCorreo(correo)
-        if (existe != null) {
-            return false
-        }
-
         val nuevoUsuario = Usuario(nombre = nombre, correo = correo, contrasena = contrasena, rol = rol)
-        repository.insertarUsuario(nuevoUsuario)
-
-        return true
+        return repository.registrarUsuario(nuevoUsuario)
     }
 
     suspend fun iniciarSesion(correo: String, contrasena: String): Boolean {
