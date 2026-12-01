@@ -8,7 +8,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 
 class TicketRepository(
-    ticketDao: TicketDAO? = null,
     private val api: TicketApi = RetrofitInstance.tickets
 ) {
 
@@ -66,6 +65,15 @@ class TicketRepository(
         }
     }
 
+    suspend fun eliminarTicket(id: Int): Boolean {
+        return try {
+            api.eliminar(id).isSuccessful
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            false
+        }
+    }
     fun obtenerTicketsPorSolicitante(nombre: String): Flow<List<Ticket>> =
         todosLosTickets.map { lista -> lista.filter { it.solicitante == nombre } }
 

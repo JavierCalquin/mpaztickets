@@ -22,6 +22,18 @@ class TicketViewModel(private val repository: TicketRepository) : ViewModel() {
         }
     }
 
+    fun recargar() {
+        viewModelScope.launch {
+            repository.refrescar()
+        }
+    }
+
+    fun eliminarTicket(id: Int, onResultado: (Boolean) -> Unit) {
+        viewModelScope.launch {
+            onResultado(repository.eliminarTicket(id))
+        }
+    }
+
     fun actualizarTicket(ticket: Ticket) {
         viewModelScope.launch {
             repository.actualizarTicket(ticket)

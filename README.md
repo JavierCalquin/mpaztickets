@@ -9,7 +9,7 @@ Aplicación móvil Android para registrar y hacer seguimiento a las solicitudes 
 
 | Nombre | Rol en el desarrollo |
 |---|---|
-| Steven peralta | Base de datos Room, ViewModels, login/registro, cámara y galería |
+| Steven peralta | Base de datos , ViewModels, login/registro, cámara y galería |
 | Javier Calquin | Validaciones de formularios, componentes reutilizables, animaciones, tema Material 3 |
 
 ## Funcionalidades implementadas
@@ -34,7 +34,6 @@ Aplicación móvil Android para registrar y hacer seguimiento a las solicitudes 
 - **Galería**: selección de una imagen existente.
 
 **Persistencia local**
-- Base de datos **Room (SQLite)** con las tablas `usuarios` y `tickets`; los datos se mantienen al cerrar la app.
 
 **Animaciones**
 - Mensajes de error que aparecen/desaparecen (`AnimatedVisibility`).
@@ -48,10 +47,7 @@ Aplicación móvil Android para registrar y hacer seguimiento a las solicitudes 
 ```
 app/src/main/java/com/example/mpaztickets/
 ├── data/                 Model + acceso a datos
-│   ├── Ticket.kt, Usuario.kt          Entidades Room (@Entity)
-│   ├── TicketDAO.kt, UsuarioDAO.kt    Consultas SQL (@Dao)
-│   ├── TicketDatabase.kt              Base de datos Room (singleton)
-│   ├── TicketRepository.kt, UsuarioRepository.kt   Intermediarios entre DAO y ViewModel
+│  
 │   └── Catalogos.kt                   Listas de categorías, ubicaciones y prioridades
 ├── validacion/
 │   └── Validaciones.kt                Reglas de validación (sin dependencia de la UI)
@@ -63,12 +59,11 @@ app/src/main/java/com/example/mpaztickets/
 └── *Activity.kt                       Una Activity por pantalla, navegación con Intent
 ```
 
-Flujo: **Screen → ViewModel → Repository → DAO → Room**. La interfaz observa los `Flow` de Room con `collectAsState()`, por lo que se actualiza sola cuando cambian los datos.
 
 ## Tecnologías
 
 - Kotlin + Jetpack Compose + Material 3
-- Room (SQLite) con KSP
+
 - ViewModel, StateFlow, Coroutines
 - Coil (carga de imágenes)
 - Activity Result API (cámara, galería y permisos)
