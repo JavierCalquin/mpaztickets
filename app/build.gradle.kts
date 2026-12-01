@@ -22,8 +22,18 @@ android {
         buildConfigField("String", "HOST", "\"10.0.2.2\"")
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = file("mpaz-release.jks")
+            storePassword = "mpaz1234"
+            keyAlias = "mpazkey"
+            keyPassword = "mpaz1234"
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release")
             optimization {
                 enable = false
             }
