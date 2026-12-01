@@ -16,7 +16,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.rememberAsyncImagePainter
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
 import com.example.mpaztickets.data.Ticket
+import com.example.mpaztickets.util.fotoAModel
 import com.example.mpaztickets.ui.componentes.EtiquetaEstado
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -29,6 +32,9 @@ fun DetalleTicketScreen(
     onVolverAtras: () -> Unit
 ) {
     var ticket by remember { mutableStateOf<Ticket?>(null) }
+
+    val context = LocalContext.current
+
     var estadoSeleccionado by remember { mutableStateOf("") }
     var expandedEstado by remember { mutableStateOf(false) }
 
@@ -64,7 +70,8 @@ fun DetalleTicketScreen(
                     .clickable { mostrarImagenAmpliada = false },
                 contentAlignment = androidx.compose.ui.Alignment.Center
             ) {
-                val imagePainter = rememberAsyncImagePainter(model = Uri.parse(ticket?.fotoProblema))
+                val modeloFoto = remember(ticket?.fotoProblema) { fotoAModel(ticket?.fotoProblema ?: "") }
+                val imagePainter = rememberAsyncImagePainter(model = modeloFoto)
                 Image(
                     painter = imagePainter,
                     contentDescription = "Foto ampliada",
@@ -164,10 +171,15 @@ fun DetalleTicketScreen(
                                             DropdownMenuItem(
                                                 text = { Text(usuarioResp.nombre) },
                                                 onClick = {
-                                                    responsableSeleccionado = usuarioResp.nombre
                                                     expandedResponsable = false
-                                                    viewModel.asignarResponsableATicket(currentTicket, usuarioResp.nombre)
-                                                    ticket = currentTicket.copy(responsable = usuarioResp.nombre, estado = "Asignado")
+                                                    viewModel.asignarResponsableATicket(currentTicket, usuarioResp.nombre) { ok ->
+                                                        if (ok) {
+                                                            responsableSeleccionado = usuarioResp.nombre
+                                                            ticket = currentTicket.copy(responsable = usuarioResp.nombre, estado = "Asignado")
+                                                        } else {
+                                                            Toast.makeText(context, "No se pudo conectar con el servidor", Toast.LENGTH_LONG).show()
+                                                        }
+                                                    }
                                                 }
                                             )
                                         }
@@ -205,11 +217,16 @@ fun DetalleTicketScreen(
                                         DropdownMenuItem(
                                             text = { Text(opcion) },
                                             onClick = {
-                                                estadoSeleccionado = opcion
                                                 expandedEstado = false
                                                 val ticketActualizado = currentTicket.copy(estado = opcion)
-                                                viewModel.actualizarTicket(ticketActualizado)
-                                                ticket = ticketActualizado
+                                                viewModel.actualizarTicket(ticketActualizado) { ok ->
+                                                    if (ok) {
+                                                        estadoSeleccionado = opcion
+                                                        ticket = ticketActualizado
+                                                    } else {
+                                                        Toast.makeText(context, "No se pudo conectar con el servidor", Toast.LENGTH_LONG).show()
+                                                    }
+                                                }
                                             }
                                         )
                                     }
@@ -224,7 +241,8 @@ fun DetalleTicketScreen(
                             Text(text = "Evidencia fotografica (toca para ampliar):", style = MaterialTheme.typography.titleSmall)
                             Spacer(modifier = Modifier.height(8.dp))
 
-                            val imagePainter = rememberAsyncImagePainter(model = Uri.parse(currentTicket.fotoProblema))
+                            val modeloFoto = remember(currentTicket.fotoProblema) { fotoAModel(currentTicket.fotoProblema ?: "") }
+                            val imagePainter = rememberAsyncImagePainter(model = modeloFoto)
                             Image(
                                 painter = imagePainter,
                                 contentDescription = "Foto del problema",

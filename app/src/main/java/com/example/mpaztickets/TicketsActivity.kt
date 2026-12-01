@@ -13,6 +13,7 @@ import com.example.mpaztickets.ui.TicketViewModel
 import com.example.mpaztickets.ui.TicketViewModelFactory
 import com.example.mpaztickets.ui.theme.MpazticketsTheme
 import kotlin.jvm.java
+import com.example.mpaztickets.util.Sesion
 
 class TicketsActivity : ComponentActivity() {
 
@@ -60,6 +61,7 @@ class TicketsActivity : ComponentActivity() {
                         startActivity(intent, opciones.toBundle())
                     },
                     onCerrarSesion = {
+                        Sesion.cerrar(this)
                         val intent = Intent(this, LoginActivity::class.java)
                         startActivity(intent)
                         finish()

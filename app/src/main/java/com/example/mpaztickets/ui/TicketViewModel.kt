@@ -16,25 +16,29 @@ class TicketViewModel(private val repository: TicketRepository) : ViewModel() {
         viewModelScope.launch { repository.refrescar() }
     }
 
-    fun insertarTicket(ticket: Ticket) {
+    fun insertarTicket(ticket: Ticket, onResultado: (Boolean) -> Unit) {
         viewModelScope.launch {
-            repository.insertarTicket(ticket)
+            onResultado(repository.insertarTicket(ticket))
         }
     }
 
-    fun actualizarTicket(ticket: Ticket) {
+    fun actualizarTicket(ticket: Ticket, onResultado: (Boolean) -> Unit = {}) {
         viewModelScope.launch {
-            repository.actualizarTicket(ticket)
+            onResultado(repository.actualizarTicket(ticket))
         }
     }
 
-    fun asignarResponsableATicket(ticket: Ticket, nuevoResponsable: String) {
+    fun asignarResponsableATicket(
+        ticket: Ticket,
+        nuevoResponsable: String,
+        onResultado: (Boolean) -> Unit = {}
+    ) {
         viewModelScope.launch {
             val ticketActualizado = ticket.copy(
                 responsable = nuevoResponsable,
                 estado = "Asignado"
             )
-            repository.actualizarTicket(ticketActualizado)
+            onResultado(repository.actualizarTicket(ticketActualizado))
         }
     }
 
