@@ -41,8 +41,7 @@ La app consume https://api.open-meteo.com/v1/forecast con latitud -33.45 y longi
 1. Iniciar MySQL desde XAMPP.
 2. Levantar ms-usuarios (puerto 8081) y ms-tickets (puerto 8082) desde el repositorio del backend.
 3. Abrir el proyecto en Android Studio y ejecutarlo en el emulador.
-4. La app se conecta al backend con la dirección 10.0.2.2.
-5. Si el login falla en el emulador, ejecutar en la terminal de Android Studio: adb reverse tcp:8081 tcp:8081 y adb reverse tcp:8082 tcp:8082.
+4. La app se conecta al backend con la dirección ip.
 
 ## Pruebas unitarias
 
