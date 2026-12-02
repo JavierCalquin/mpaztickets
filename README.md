@@ -1,87 +1,67 @@
-# MPAZ Ticket
+# MPAZ Tickets
 
-Aplicación móvil Android para registrar y hacer seguimiento a las solicitudes de mantención de la **Escuela Escritora Marcela Paz** (San Bernardo). Reemplaza el aviso verbal de problemas de infraestructura, mobiliario y tecnología por un registro centralizado con número de ticket, estado, prioridad y responsable.
-
-> Proyecto académico — DSY1105 Desarrollo de Aplicaciones Móviles, Duoc UC.
-> Todos los datos de prueba (usuarios, tickets, fotos) son ficticios.
+Aplicación Android para la gestión de tickets de incidencias, desarrollada para la asignatura DSY1105 (Duoc UC).
 
 ## Integrantes
 
-| Nombre | Rol en el desarrollo |
+- Javier Calquin
+- Steven Peralta
+
+## Repositorios
+
+| Componente | Repositorio |
 |---|---|
-| Steven peralta | Base de datos , ViewModels, login/registro, cámara y galería |
-| Javier Calquin | Validaciones de formularios, componentes reutilizables, animaciones, tema Material 3 |
+| App Android | https://github.com/JavierCalquin/mpaztickets |
+| Backend (microservicios Spring Boot) | https://github.com/JavierCalquin/mpaztickets-backend |
 
-## Funcionalidades implementadas
+## Tablero Trello
 
-**Usuarios y roles**
-- Registro e inicio de sesión con tres perfiles: **Usuario** (solicitante), **Responsable** (TI / auxiliar) y **Admin** (encargado de TI).
-- Cada rol ve una pantalla distinta: el solicitante ve sus tickets, el responsable solo los asignados y el admin todos.
+https://trello.com/invite/b/6ae16b3952a3171159b73c04/ATTId5f6450b3e597b616efea983d5111d219E2B3E9B/mpaz-ticket
 
-**Tickets**
-- Creación de ticket con título, descripción, categoría, ubicación, prioridad y fotografía opcional.
-- Número único de ticket (`#id`) y estado visible con etiqueta de color.
-- El admin asigna el ticket a un responsable; el responsable actualiza el estado (Pendiente, Revisado, Asignado, En Proceso, Solucionado, Cerrado).
-- Ordenamiento de la lista por prioridad (admin y responsable).
-- Vista de detalle con foto ampliable.
+## Funcionalidades
 
-**Formularios validados**
-- Validación por campo con borde rojo, ícono de error/correcto y mensaje animado.
-- Lógica de validación separada de la interfaz (`validacion/Validaciones.kt`).
+- Inicio de sesión de usuarios con roles (solicitante, responsable y administrador).
+- CRUD de tickets: crear, ver, editar y eliminar.
+- Asignación de responsable y cambio de estado de un ticket.
+- Ordenamiento de tickets por prioridad.
+- Foto del problema desde la cámara o la galería.
+- Clima actual de Santiago obtenido desde Open-Meteo.
 
-**Recursos nativos**
-- **Cámara**: captura de foto del problema, con solicitud de permiso en tiempo de ejecución.
-- **Galería**: selección de una imagen existente.
+## Arquitectura
 
-**Persistencia local**
+- Android: Kotlin, Jetpack Compose, MVVM (ViewModel + StateFlow), Retrofit 2 con Gson, Coil.
+- Backend: Spring Boot con dos microservicios: ms-usuarios (puerto 8081) y ms-tickets (puerto 8082), con base de datos MySQL.
 
-**Animaciones**
-- Mensajes de error que aparecen/desaparecen (`AnimatedVisibility`).
-- Cambio de color animado del estado (`animateColorAsState`).
-- Reordenamiento animado de la lista (`animateItem`).
-- Transiciones entre pantallas (`ActivityOptions.makeCustomAnimation`).
-- Vista previa animada de la foto con bordes redondeados.
+## Clima (Open-Meteo)
 
-## Arquitectura (MVVM)
+La app consume https://api.open-meteo.com/v1/forecast con latitud -33.45 y longitud -70.67 (Santiago). No requiere API key. Se usa `ClimaRepository` y `ClimaViewModel`, y la tarjeta se muestra en la pantalla de tickets.
 
-```
-app/src/main/java/com/example/mpaztickets/
-├── data/                 Model + acceso a datos
-│  
-│   └── Catalogos.kt                   Listas de categorías, ubicaciones y prioridades
-├── validacion/
-│   └── Validaciones.kt                Reglas de validación (sin dependencia de la UI)
-├── ui/
-│   ├── TicketViewModel.kt, UsuarioViewModel.kt   Estado y lógica (StateFlow / Flow)
-│   ├── *Screen.kt                     Pantallas Composable
-│   ├── componentes/                   Composables reutilizables (CampoTexto, CampoSelector, EtiquetaEstado)
-│   └── theme/                         Tema Material 3
-└── *Activity.kt                       Una Activity por pantalla, navegación con Intent
-```
+## Cómo ejecutar
 
+1. Iniciar MySQL desde XAMPP.
+2. Levantar ms-usuarios (puerto 8081) y ms-tickets (puerto 8082) desde el repositorio del backend.
+3. Abrir el proyecto en Android Studio y ejecutarlo en el emulador.
+4. La app se conecta al backend con la dirección 10.0.2.2.
+5. Si el login falla en el emulador, ejecutar en la terminal de Android Studio: adb reverse tcp:8081 tcp:8081 y adb reverse tcp:8082 tcp:8082.
 
-## Tecnologías
+## Pruebas unitarias
 
-- Kotlin + Jetpack Compose + Material 3
+Pruebas con JUnit 4 y un Fake de la API en app/src/test: ValidacionesTest, TicketRepositoryTest, ClimaRepositoryTest y ClimaViewModelTest.
 
-- ViewModel, StateFlow, Coroutines
-- Coil (carga de imágenes)
-- Activity Result API (cámara, galería y permisos)
+![Tests ClimaRepository](docs/evidencias/tests-clima-repository.png)
 
-## Pasos para ejecutar
+![Tests ClimaViewModel](docs/evidencias/tests-clima-viewmodel.png)
 
-1. Clonar el repositorio:
-   ```
-   git clone https://github.com/peraltastevenryo/mpaztickets.git
-   ```
-2. Abrir la carpeta en **Android Studio** (File → Open) y esperar el *Gradle Sync*.
-3. Crear o seleccionar un emulador con Android 7.0 (API 24) o superior, o conectar un teléfono con depuración USB.
-4. Presionar **Run ▶**.
-5. En la app, crear al menos una cuenta de cada rol desde "Crea una aqui" para probar el flujo completo:
-   - Un **Usuario** crea un ticket.
-   - El **Admin** lo asigna a un responsable.
-   - El **Responsable** cambia su estado.
+## APK firmado
 
-## Planificación
+- Archivo: entrega-mpaz/app-release.apk
+- El keystore (app/mpaz-release.jks) no se incluye en el repositorio por seguridad. Sus credenciales se entregan por separado.
 
-Tablero Trello: https://trello.com/b/WebKpjUk
+## Evidencias
+
+![Login](docs/evidencias/login.png)
+
+![Pantalla de tickets con clima](docs/evidencias/tickets-clima.png)
+
+![APK generado](docs/evidencias/apk-generado.png)
+
