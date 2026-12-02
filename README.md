@@ -9,7 +9,7 @@ Aplicación móvil Android para registrar y hacer seguimiento a las solicitudes 
 
 | Parte | Repositorio |
 |---|---|
-| App móvil (este repositorio) | https://github.com/peraltastevenryo/mpaztickets |
+| App móvil (este repositorio) | https://github.com/JavierCalquin/mpaztickets |
 | Microservicios Spring Boot | https://github.com/JavierCalquin/mpaztickets-backend |
 
 ## Integrantes
