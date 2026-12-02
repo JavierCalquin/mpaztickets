@@ -21,6 +21,8 @@ import androidx.compose.ui.platform.LocalContext
 import com.example.mpaztickets.data.Ticket
 import com.example.mpaztickets.util.fotoAModel
 import com.example.mpaztickets.ui.componentes.EtiquetaEstado
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -41,6 +43,8 @@ fun DetalleTicketScreen(
     var responsableSeleccionado by remember { mutableStateOf("") }
     var expandedResponsable by remember { mutableStateOf(false) }
     var mostrarImagenAmpliada by remember { mutableStateOf(false) }
+    var mostrarDialogoEliminar by remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
     val listaResponsables by usuarioViewModel.listaResponsables.collectAsState(initial = emptyList())
 
@@ -48,7 +52,8 @@ fun DetalleTicketScreen(
     val esResponsable = rolLimpio == "responsable"
     val esAdmin = rolLimpio == "administrador" || rolLimpio == "admin"
 
-    val estadosPosibles = listOf("Pendiente", "Revisado", "Asignado", "En Proceso", "Solucionado", "Cerrado")
+    val estadosPosibles =
+        listOf("Pendiente", "Revisado", "Asignado", "En Proceso", "Solucionado", "Cerrado")
 
     LaunchedEffect(ticketId) {
         val encontrado = viewModel.obtenerTicketPorId(ticketId)
@@ -84,6 +89,33 @@ fun DetalleTicketScreen(
         }
     }
 
+    if (mostrarDialogoEliminar) {
+        AlertDialog(
+            onDismissRequest = { mostrarDialogoEliminar = false },
+            title = { Text("Eliminar ticket") },
+            text = { Text("¿Seguro que deseas eliminar el ticket #$ticketId?") },
+            confirmButton = {
+                TextButton(onClick = {
+                    mostrarDialogoEliminar = false
+                    viewModel.eliminarTicket(ticketId) { eliminado ->
+                        if (eliminado) {
+                            Toast.makeText(context, "Ticket eliminado", Toast.LENGTH_SHORT).show()
+                            onVolverAtras()
+                        } else {
+                            Toast.makeText(context, "No se pudo eliminar", Toast.LENGTH_SHORT)
+                                .show()
+                        }
+                    }
+                }) {
+                    Text("Eliminar")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { mostrarDialogoEliminar = false }) {
+                    Text("Cancelar")
+                }
+            })
+    }
     Scaffold { paddingValues ->
         Column(
             modifier = Modifier
@@ -97,7 +129,9 @@ fun DetalleTicketScreen(
 
             if (ticket == null) {
                 Box(
-                    modifier = Modifier.fillMaxWidth().height(200.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(200.dp),
                     contentAlignment = androidx.compose.ui.Alignment.Center
                 ) {
                     CircularProgressIndicator()
@@ -114,31 +148,61 @@ fun DetalleTicketScreen(
                             .fillMaxWidth()
                             .padding(16.dp)
                     ) {
-                        Text(text = "Ticket #${currentTicket.id}", style = MaterialTheme.typography.labelLarge)
-                        Text(text = currentTicket.titulo, style = MaterialTheme.typography.titleLarge)
+                        Text(
+                            text = "Ticket #${currentTicket.id}",
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                        Text(
+                            text = currentTicket.titulo, style = MaterialTheme.typography.titleLarge
+                        )
                         Spacer(modifier = Modifier.height(4.dp))
                         EtiquetaEstado(estado = currentTicket.estado)
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        Text(text = "Descripcion:", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-                        Text(text = currentTicket.descripcion, style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            text = "Descripcion:",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Text(
+                            text = currentTicket.descripcion,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
                         Spacer(modifier = Modifier.height(8.dp))
 
                         Divider()
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        Text(text = "Categoria: ${currentTicket.categoria}", style = MaterialTheme.typography.bodyMedium)
-                        Text(text = "Ubicacion: ${currentTicket.ubicacion}", style = MaterialTheme.typography.bodyMedium)
-                        Text(text = "Prioridad: ${currentTicket.prioridad}", style = MaterialTheme.typography.bodyMedium)
-                        Text(text = "Solicitante: ${currentTicket.solicitante}", style = MaterialTheme.typography.bodyMedium)
-                        Text(text = "Responsable actual: ${currentTicket.responsable ?: "Sin asignar"}", style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            text = "Categoria: ${currentTicket.categoria}",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Text(
+                            text = "Ubicacion: ${currentTicket.ubicacion}",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Text(
+                            text = "Prioridad: ${currentTicket.prioridad}",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Text(
+                            text = "Solicitante: ${currentTicket.solicitante}",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Text(
+                            text = "Responsable actual: ${currentTicket.responsable ?: "Sin asignar"}",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
 
                         Spacer(modifier = Modifier.height(8.dp))
                         Divider()
                         Spacer(modifier = Modifier.height(8.dp))
 
                         if (esAdmin) {
-                            Text(text = "Asignar a Responsable:", style = MaterialTheme.typography.titleSmall)
+                            Text(
+                                text = "Asignar a Responsable:",
+                                style = MaterialTheme.typography.titleSmall
+                            )
                             Spacer(modifier = Modifier.height(4.dp))
 
                             ExposedDropdownMenuBox(
@@ -151,21 +215,25 @@ fun DetalleTicketScreen(
                                     onValueChange = {},
                                     readOnly = true,
                                     label = { Text("Responsable") },
-                                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedResponsable) },
+                                    trailingIcon = {
+                                        ExposedDropdownMenuDefaults.TrailingIcon(
+                                            expanded = expandedResponsable
+                                        )
+                                    },
                                     modifier = Modifier
-                                        .menuAnchor(MenuAnchorType.PrimaryNotEditable, true)
+                                        .menuAnchor(
+                                            MenuAnchorType.PrimaryNotEditable, true
+                                        )
                                         .fillMaxWidth()
                                 )
 
                                 ExposedDropdownMenu(
                                     expanded = expandedResponsable,
-                                    onDismissRequest = { expandedResponsable = false }
-                                ) {
+                                    onDismissRequest = { expandedResponsable = false }) {
                                     if (listaResponsables.isEmpty()) {
                                         DropdownMenuItem(
                                             text = { Text("No hay usuarios responsables creados") },
-                                            onClick = { expandedResponsable = false }
-                                        )
+                                            onClick = { expandedResponsable = false })
                                     } else {
                                         listaResponsables.forEach { usuarioResp ->
                                             DropdownMenuItem(
@@ -190,7 +258,10 @@ fun DetalleTicketScreen(
                         }
 
                         if (esResponsable) {
-                            Text(text = "Actualizar Estado:", style = MaterialTheme.typography.titleSmall)
+                            Text(
+                                text = "Actualizar Estado:",
+                                style = MaterialTheme.typography.titleSmall
+                            )
                             Spacer(modifier = Modifier.height(4.dp))
 
                             ExposedDropdownMenuBox(
@@ -203,16 +274,21 @@ fun DetalleTicketScreen(
                                     onValueChange = {},
                                     readOnly = true,
                                     label = { Text("Estado") },
-                                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedEstado) },
+                                    trailingIcon = {
+                                        ExposedDropdownMenuDefaults.TrailingIcon(
+                                            expanded = expandedEstado
+                                        )
+                                    },
                                     modifier = Modifier
-                                        .menuAnchor(MenuAnchorType.PrimaryNotEditable, true)
+                                        .menuAnchor(
+                                            MenuAnchorType.PrimaryNotEditable, true
+                                        )
                                         .fillMaxWidth()
                                 )
 
                                 ExposedDropdownMenu(
                                     expanded = expandedEstado,
-                                    onDismissRequest = { expandedEstado = false }
-                                ) {
+                                    onDismissRequest = { expandedEstado = false }) {
                                     estadosPosibles.forEach { opcion ->
                                         DropdownMenuItem(
                                             text = { Text(opcion) },
@@ -233,12 +309,19 @@ fun DetalleTicketScreen(
                                 }
                             }
                         } else if (!esAdmin) {
-                            Text(text = "Estado actual: ${currentTicket.estado}", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.secondary)
+                            Text(
+                                text = "Estado actual: ${currentTicket.estado}",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.secondary
+                            )
                         }
 
                         if (!currentTicket.fotoProblema.isNullOrEmpty()) {
                             Spacer(modifier = Modifier.height(16.dp))
-                            Text(text = "Evidencia fotografica (toca para ampliar):", style = MaterialTheme.typography.titleSmall)
+                            Text(
+                                text = "Evidencia fotografica (toca para ampliar):",
+                                style = MaterialTheme.typography.titleSmall
+                            )
                             Spacer(modifier = Modifier.height(8.dp))
 
                             val modeloFoto = remember(currentTicket.fotoProblema) { fotoAModel(currentTicket.fotoProblema ?: "") }
@@ -260,9 +343,18 @@ fun DetalleTicketScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
+            if (esAdmin && ticket != null) {
+                Button(
+                    onClick = { mostrarDialogoEliminar = true },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Eliminar ticket")
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+            }
             OutlinedButton(
-                onClick = onVolverAtras,
-                modifier = Modifier.fillMaxWidth()
+                onClick = onVolverAtras, modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Volver Atras")
             }
