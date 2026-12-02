@@ -9,6 +9,9 @@ object RetrofitInstance {
     private const val URL_USUARIOS = "http://$HOST:8081/"
     private const val URL_TICKETS = "http://$HOST:8082/"
 
+    //http://localhost:8081/
+    //http://localhost:8082/
+
     private fun retrofit(baseUrl: String) = Retrofit.Builder()
         .baseUrl(baseUrl)
         .addConverterFactory(GsonConverterFactory.create())
