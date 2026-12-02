@@ -2,6 +2,13 @@
 
 Aplicación Android para la gestión de tickets de incidencias, desarrollada para la asignatura DSY1105 (Duoc UC).
 
+## Repositorios
+
+| Parte | Repositorio |
+|---|---|
+| App móvil (este repositorio) | https://github.com/JavierCalquin/mpaztickets |
+| Microservicios Spring Boot | https://github.com/JavierCalquin/mpaztickets-backend |
+
 ## Integrantes
 
 - Javier Calquin
