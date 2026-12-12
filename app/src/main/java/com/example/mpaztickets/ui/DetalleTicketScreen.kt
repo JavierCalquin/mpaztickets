@@ -20,6 +20,7 @@ import com.example.mpaztickets.data.Ticket
 import com.example.mpaztickets.ui.componentes.EtiquetaEstado
 import android.widget.Toast
 import androidx.compose.ui.platform.LocalContext
+import com.example.mpaztickets.data.Rol
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -42,9 +43,7 @@ fun DetalleTicketScreen(
 
     val listaResponsables by usuarioViewModel.listaResponsables.collectAsState(initial = emptyList())
 
-    val rolLimpio = rolUsuario.lowercase().trim()
-    val esResponsable = rolLimpio == "responsable"
-    val esAdmin = rolLimpio == "administrador" || rolLimpio == "admin"
+    val rol = Rol.desdeTexto(rolUsuario)
 
     val estadosPosibles =
         listOf("Pendiente", "Revisado", "Asignado", "En Proceso", "Solucionado", "Cerrado")
@@ -192,7 +191,7 @@ fun DetalleTicketScreen(
                         Divider()
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        if (esAdmin) {
+                        if (rol.puedeAsignar) {
                             Text(
                                 text = "Asignar a Responsable:",
                                 style = MaterialTheme.typography.titleSmall
@@ -250,7 +249,7 @@ fun DetalleTicketScreen(
                             Spacer(modifier = Modifier.height(12.dp))
                         }
 
-                        if (esResponsable) {
+                        if (rol.puedeCambiarEstado) {
                             Text(
                                 text = "Actualizar Estado:",
                                 style = MaterialTheme.typography.titleSmall
@@ -294,7 +293,7 @@ fun DetalleTicketScreen(
                                     }
                                 }
                             }
-                        } else if (!esAdmin) {
+                        } else if (!rol.puedeAsignar) {
                             Text(
                                 text = "Estado actual: ${currentTicket.estado}",
                                 style = MaterialTheme.typography.bodyLarge,
@@ -329,7 +328,7 @@ fun DetalleTicketScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            if (esAdmin && ticket != null) {
+            if (rol.puedeEliminar && ticket != null) {
                 Button(
                     onClick = { mostrarDialogoEliminar = true },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),

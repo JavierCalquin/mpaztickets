@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.mpaztickets.ui.componentes.EtiquetaEstado
+import com.example.mpaztickets.data.Rol
 
 @Composable
 fun TicketsScreen(
@@ -26,23 +27,12 @@ fun TicketsScreen(
     var usarOrdenPrioridad by remember { mutableStateOf(false) }
     var mostrarDialogoLogout by remember { mutableStateOf(false) }
 
-    val rolLimpio = rolUsuario.lowercase().trim()
-    val esAdmin = rolLimpio == "administrador" || rolLimpio == "admin"
-    val esResponsable = rolLimpio == "responsable"
+    val rol = Rol.desdeTexto(rolUsuario)
 
-    val ticketsFlow = when {
-        esAdmin -> {
-            if (usarOrdenPrioridad) viewModel.obtenerTicketsPorPrioridad()
-            else viewModel.todosLosTickets
-        }
-        esResponsable -> {
-            if (usarOrdenPrioridad) viewModel.obtenerTicketsPorResponsableYPrioridad(nombreUsuario)
-            else viewModel.obtenerTicketsPorResponsable(nombreUsuario)
-        }
-        else -> viewModel.obtenerTicketsPorSolicitante(nombreUsuario)
-    }
-
-    val listaTickets by ticketsFlow.collectAsState(initial = emptyList())
+    val ticketsFlow = if (usarOrdenPrioridad) viewModel.obtenerTicketsPorPrioridad()
+    else viewModel.todosLosTickets
+    val todosLosTickets by ticketsFlow.collectAsState(initial = emptyList())
+    val listaTickets = rol.filtrarTickets(todosLosTickets, nombreUsuario)
 
     if (mostrarDialogoLogout) {
         AlertDialog(
@@ -67,7 +57,7 @@ fun TicketsScreen(
 
     Scaffold(
         floatingActionButton = {
-            if (!esResponsable) {
+            if (rol.puedeCrearTickets) {
                 FloatingActionButton(onClick = onIrACrearTicket) {
                     Icon(
                         imageVector = Icons.Default.Add,
@@ -88,11 +78,7 @@ fun TicketsScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                val tituloPantalla = when {
-                    esAdmin -> "Panel de Administracion"
-                    esResponsable -> "Mis Casos Asignados"
-                    else -> "Problemas registrados"
-                }
+                val tituloPantalla = rol.titulo
 
                 Text(
                     text = tituloPantalla,
@@ -113,7 +99,7 @@ fun TicketsScreen(
             ClimaCard()
             Spacer(modifier = Modifier.height(12.dp))
 
-            if (esAdmin || esResponsable) {
+            if (rol.puedeOrdenarPorPrioridad) {
                 Button(
                     onClick = { usarOrdenPrioridad = !usarOrdenPrioridad },
                     modifier = Modifier.fillMaxWidth()
