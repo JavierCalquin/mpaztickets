@@ -32,9 +32,9 @@ class LoginActivity : ComponentActivity() {
             MpazticketsTheme {
                 LoginScreen(
                     viewModel = usuarioViewModel,
-                    onLoginExitoso = { rol, nombre ->
-                        Sesion.guardar(this, nombre, rol)
-                        irATickets(rol, nombre)
+                    onLoginExitoso = { usuario ->
+                        Sesion.guardar(this, usuario)
+                        irATickets(usuario.rol, usuario.nombre)
                     },
                     onIrARegistro = {
                         startActivity(Intent(this, RegistroActivity::class.java))
