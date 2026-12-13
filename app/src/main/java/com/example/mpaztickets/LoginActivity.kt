@@ -34,6 +34,9 @@ class LoginActivity : ComponentActivity() {
                     onIrARegistro = {
                         val intent = Intent(this, RegistroActivity::class.java)
                         startActivity(intent)
+                    },
+                    onIrARecuperar = {
+                        startActivity(Intent(this, RecuperarActivity::class.java))
                     }
                 )
             }

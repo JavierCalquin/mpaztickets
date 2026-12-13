@@ -20,7 +20,8 @@ import kotlinx.coroutines.launch
 fun LoginScreen(
     viewModel: UsuarioViewModel,
     onLoginExitoso: (String, String) -> Unit,
-    onIrARegistro: () -> Unit
+    onIrARegistro: () -> Unit,
+    onIrARecuperar: () -> Unit
 ) {
     var correo by remember { mutableStateOf("") }
     var contrasena by remember { mutableStateOf("") }
@@ -102,6 +103,10 @@ fun LoginScreen(
 
         TextButton(onClick = onIrARegistro) {
             Text("¿No tienes cuenta? Crea una aqui")
+        }
+
+        TextButton(onClick = onIrARecuperar) {
+            Text("¿Olvidaste tu contraseña?")
         }
     }
 }

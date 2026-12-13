@@ -6,6 +6,7 @@ import com.example.mpaztickets.data.remote.UsuarioApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import com.example.mpaztickets.data.remote.RecuperarRequest
 
 class UsuarioRepository(
     private val api: UsuarioApi = RetrofitInstance.usuarios
@@ -31,6 +32,18 @@ class UsuarioRepository(
         } catch (e: Exception) {
             e.printStackTrace()
             null
+        }
+    }
+
+    suspend fun recuperarContrasena(correo: String, nuevaContrasena: String): Boolean {
+        return try {
+            api.recuperar(RecuperarRequest(correo, nuevaContrasena))
+            true
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            e.printStackTrace()
+            false
         }
     }
 
