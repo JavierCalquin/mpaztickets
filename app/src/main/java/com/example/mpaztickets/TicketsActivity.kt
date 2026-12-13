@@ -13,11 +13,12 @@ import com.example.mpaztickets.ui.TicketViewModelFactory
 import com.example.mpaztickets.ui.theme.MpazticketsTheme
 import kotlin.jvm.java
 import com.example.mpaztickets.util.Sesion
+import com.example.mpaztickets.data.local.AppDatabase
 
 class TicketsActivity : ComponentActivity() {
 
     private val ticketViewModel: TicketViewModel by viewModels {
-        TicketViewModelFactory(TicketRepository())
+        TicketViewModelFactory(TicketRepository(dao = AppDatabase.obtener(this).ticketDao()))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

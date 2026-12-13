@@ -121,4 +121,31 @@ class TicketRepositoryTest {
 
         assertEquals("Alta", resultado[0].prioridad)
     }
+
+    @Test
+    fun refrescarGuardaCopiaLocalDeLosTickets() = runBlocking {
+        val fake = FakeTicketApi()
+        fake.tickets.add(crearTicket(1))
+        val dao = FakeTicketDao()
+        val repository = TicketRepository(fake, dao)
+
+        repository.refrescar()
+
+        assertEquals(1, dao.guardados.size)
+    }
+
+    @Test
+    fun sinServidorMuestraLosTicketsGuardados() = runBlocking {
+        val fake = FakeTicketApi()
+        fake.tickets.add(crearTicket(1))
+        val dao = FakeTicketDao()
+        val repository = TicketRepository(fake, dao)
+        repository.refrescar()
+
+        fake.sinServidor = true
+        repository.refrescar()
+
+        assertEquals(1, repository.todosLosTickets.first().size)
+        assertTrue(repository.sinConexion.first())
+    }
 }

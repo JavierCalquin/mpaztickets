@@ -11,6 +11,7 @@ import kotlinx.coroutines.launch
 class TicketViewModel(private val repository: TicketRepository) : ViewModel() {
 
     val todosLosTickets: Flow<List<Ticket>> = repository.todosLosTickets
+    val sinConexion = repository.sinConexion
 
     init {
         viewModelScope.launch { repository.refrescar() }
