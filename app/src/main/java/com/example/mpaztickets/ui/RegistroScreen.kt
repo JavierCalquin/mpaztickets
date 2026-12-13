@@ -17,6 +17,7 @@ import com.example.mpaztickets.validacion.validarCorreo
 import com.example.mpaztickets.validacion.validarNombre
 import com.example.mpaztickets.validacion.validarSeleccion
 import kotlinx.coroutines.launch
+import com.example.mpaztickets.data.Rol
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -31,7 +32,7 @@ fun RegistroScreen(
     var rol by remember { mutableStateOf("") }
     var intentoRegistrar by remember { mutableStateOf(false) }
 
-    val rolesDisponibles = listOf("Usuario", "Responsable", "Admin")
+    val rolesDisponibles = Rol.todos.map { it.nombre }
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
 

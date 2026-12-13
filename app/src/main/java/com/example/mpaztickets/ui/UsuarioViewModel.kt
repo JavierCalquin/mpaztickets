@@ -29,6 +29,9 @@ class UsuarioViewModel(private val repository: UsuarioRepository) : ViewModel() 
 
         return false
     }
+    suspend fun recuperarContrasena(correo: String, nuevaContrasena: String): Boolean {
+        return repository.recuperarContrasena(correo, nuevaContrasena)
+    }
 
     fun cerrarSesion() {
         _usuarioActual.value = null

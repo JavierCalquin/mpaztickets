@@ -9,9 +9,12 @@ data class LoginRequest(val correo: String, val contrasena: String)
 data class AsignarRequest(val responsable: String)
 data class EstadoRequest(val estado: String, val comentarios: String?)
 
+data class RecuperarRequest(val correo: String, val nuevaContrasena: String)
+
 interface UsuarioApi {
     @POST("usuarios/registro") suspend fun registrar(@Body u: Usuario): Usuario
     @POST("usuarios/login") suspend fun login(@Body r: LoginRequest): Usuario
+    @PUT("usuarios/recuperar") suspend fun recuperar(@Body r: RecuperarRequest): Usuario
     @GET("usuarios") suspend fun listar(): List<Usuario>
     @GET("usuarios/rol/{rol}") suspend fun listarPorRol(@Path("rol") rol: String): List<Usuario>
     @GET("usuarios/{id}") suspend fun obtener(@Path("id") id: Int): Usuario

@@ -10,6 +10,8 @@ import com.example.mpaztickets.validacion.validarTitulo
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
+import com.example.mpaztickets.validacion.validarConfirmacion
+import org.junit.Assert.assertEquals
 
 class ValidacionesTest {
 
@@ -46,5 +48,15 @@ class ValidacionesTest {
     @Test
     fun validarSeleccionDaErrorSiNoHayOpcion() {
         assertNotNull(validarSeleccion("", "una categoría"))
+    }
+
+    @Test
+    fun validarConfirmacionDaErrorSiNoCoinciden() {
+        assertEquals("Las contraseñas no coinciden", validarConfirmacion("abc123", "abc124"))
+    }
+
+    @Test
+    fun validarConfirmacionAceptaSiCoinciden() {
+        assertNull(validarConfirmacion("abc123", "abc123"))
     }
 }

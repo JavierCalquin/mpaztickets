@@ -51,3 +51,11 @@ fun validarDescripcion(descripcion: String): String? {
 fun validarSeleccion(valor: String, nombreCampo: String): String? {
     return if (valor.isBlank()) "Debes seleccionar $nombreCampo" else null
 }
+
+fun validarConfirmacion(contrasena: String, confirmacion: String): String? {
+    return when {
+        confirmacion.isBlank() -> "Debes repetir la contraseña"
+        confirmacion != contrasena -> "Las contraseñas no coinciden"
+        else -> null
+    }
+}
