@@ -6,9 +6,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 object RetrofitInstance {
     private const val URL_USUARIOS = "http://192.168.100.9:8081/"
     private const val URL_TICKETS = "http://192.168.100.9:8082/"
-
-    //http://localhost:8081/
-    //http://localhost:8082/
+//reemplazar ip
 
     private fun retrofit(baseUrl: String) = Retrofit.Builder()
         .baseUrl(baseUrl)
