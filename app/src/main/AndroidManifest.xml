@@ -57,6 +57,11 @@
             android:exported="false"
             android:theme="@style/Theme.Mpaztickets" />
 
+        <activity
+            android:name=".PerfilActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Mpaztickets" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

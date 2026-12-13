@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.mpaztickets.ui.componentes.EtiquetaEstado
 import com.example.mpaztickets.data.Rol
+import androidx.compose.material.icons.filled.Person
 
 @Composable
 fun TicketsScreen(
@@ -22,7 +23,8 @@ fun TicketsScreen(
     nombreUsuario: String,
     onIrACrearTicket: () -> Unit,
     onIrADetalle: (Int) -> Unit,
-    onCerrarSesion: () -> Unit
+    onCerrarSesion: () -> Unit,
+    onIrAPerfil: () -> Unit
 ) {
     var usarOrdenPrioridad by remember { mutableStateOf(false) }
     var mostrarDialogoLogout by remember { mutableStateOf(false) }
@@ -85,6 +87,13 @@ fun TicketsScreen(
                     style = MaterialTheme.typography.headlineMedium,
                     modifier = Modifier.weight(1f)
                 )
+
+                IconButton(onClick = onIrAPerfil) {
+                    Icon(
+                        imageVector = Icons.Default.Person,
+                        contentDescription = "Mi perfil"
+                    )
+                }
 
                 IconButton(onClick = { mostrarDialogoLogout = true }) {
                     Icon(

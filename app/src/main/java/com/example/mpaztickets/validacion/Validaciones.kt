@@ -59,3 +59,7 @@ fun validarConfirmacion(contrasena: String, confirmacion: String): String? {
         else -> null
     }
 }
+
+fun validarContrasenaOpcional(contrasena: String): String? {
+    return if (contrasena.isEmpty()) null else validarContrasena(contrasena)
+}

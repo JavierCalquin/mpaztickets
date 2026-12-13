@@ -60,6 +60,9 @@ class TicketsActivity : ComponentActivity() {
                         val intent = Intent(this, LoginActivity::class.java)
                         startActivity(intent)
                         finish()
+                    },
+                    onIrAPerfil = {
+                        startActivity(Intent(this, PerfilActivity::class.java))
                     }
                 )
             }

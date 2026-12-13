@@ -15,11 +15,12 @@ import com.example.mpaztickets.ui.componentes.CampoTexto
 import com.example.mpaztickets.validacion.validarCorreo
 import com.example.mpaztickets.validacion.validarObligatorio
 import kotlinx.coroutines.launch
+import com.example.mpaztickets.data.Usuario
 
 @Composable
 fun LoginScreen(
     viewModel: UsuarioViewModel,
-    onLoginExitoso: (String, String) -> Unit,
+    onLoginExitoso: (Usuario) -> Unit,
     onIrARegistro: () -> Unit,
     onIrARecuperar: () -> Unit
 ) {
@@ -85,7 +86,7 @@ fun LoginScreen(
                         if (exito) {
                             val usuario = viewModel.usuarioActual.value
                             if (usuario != null) {
-                                onLoginExitoso(usuario.rol, usuario.nombre)
+                                onLoginExitoso(usuario)
                             }
                         } else {
                             errorCredenciales = "Correo o contraseña incorrectos"

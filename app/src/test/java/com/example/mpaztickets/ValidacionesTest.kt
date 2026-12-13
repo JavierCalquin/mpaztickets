@@ -12,6 +12,7 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 import com.example.mpaztickets.validacion.validarConfirmacion
 import org.junit.Assert.assertEquals
+import com.example.mpaztickets.validacion.validarContrasenaOpcional
 
 class ValidacionesTest {
 
@@ -58,5 +59,15 @@ class ValidacionesTest {
     @Test
     fun validarConfirmacionAceptaSiCoinciden() {
         assertNull(validarConfirmacion("abc123", "abc123"))
+    }
+
+    @Test
+    fun validarContrasenaOpcionalAceptaVacia() {
+        assertNull(validarContrasenaOpcional(""))
+    }
+
+    @Test
+    fun validarContrasenaOpcionalDaErrorSiEsCorta() {
+        assertNotNull(validarContrasenaOpcional("123"))
     }
 }

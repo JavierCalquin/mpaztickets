@@ -33,6 +33,11 @@ class UsuarioViewModel(private val repository: UsuarioRepository) : ViewModel() 
         return repository.recuperarContrasena(correo, nuevaContrasena)
     }
 
+    suspend fun actualizarPerfil(id: Int, nombre: String, correo: String, contrasena: String, rol: String): Boolean {
+        val usuario = Usuario(id = id, nombre = nombre, correo = correo, contrasena = contrasena, rol = rol)
+        return repository.actualizarUsuario(usuario)
+    }
+
     fun cerrarSesion() {
         _usuarioActual.value = null
     }

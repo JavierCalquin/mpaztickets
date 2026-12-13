@@ -57,13 +57,15 @@ class UsuarioRepository(
         }
     }
 
-    suspend fun actualizarUsuario(usuario: Usuario) {
-        try {
+    suspend fun actualizarUsuario(usuario: Usuario): Boolean {
+        return try {
             api.actualizar(usuario.id, usuario)
+            true
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             e.printStackTrace()
+            false
         }
     }
 
