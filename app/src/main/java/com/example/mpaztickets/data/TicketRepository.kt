@@ -6,12 +6,18 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
+import com.example.mpaztickets.data.local.TicketDao
+import com.example.mpaztickets.data.local.TicketEntity
+import kotlinx.coroutines.flow.StateFlow
 
 class TicketRepository(
-    private val api: TicketApi = RetrofitInstance.tickets
+    private val api: TicketApi = RetrofitInstance.tickets,
+    private val dao: TicketDao? = null
 ) {
 
     private val _tickets = MutableStateFlow<List<Ticket>>(emptyList())
+    private val _sinConexion = MutableStateFlow(false)
+    val sinConexion: StateFlow<Boolean> = _sinConexion
 
     val todosLosTickets: Flow<List<Ticket>> =
         _tickets.map { lista -> lista.sortedByDescending { it.fechaCreacion } }
@@ -25,11 +31,19 @@ class TicketRepository(
 
     suspend fun refrescar() {
         try {
-            _tickets.value = api.listar()
+            val lista = api.listar()
+            _tickets.value = lista
+            _sinConexion.value = false
+            dao?.borrarTodos()
+            dao?.insertarTodos(lista.map { TicketEntity.desdeTicket(it) })
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             e.printStackTrace()
+            _sinConexion.value = true
+            if (dao != null) {
+                _tickets.value = dao.obtenerTodos().map { it.aTicket() }
+            }
         }
     }
 

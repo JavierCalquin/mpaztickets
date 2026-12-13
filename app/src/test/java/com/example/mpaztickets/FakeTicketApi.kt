@@ -10,6 +10,7 @@ import retrofit2.Response
 class FakeTicketApi : TicketApi {
 
     val tickets = mutableListOf<Ticket>()
+    var sinServidor = false
 
     override suspend fun crear(t: Ticket): Ticket {
         val nuevo = t.copy(id = tickets.size + 1)
@@ -18,6 +19,7 @@ class FakeTicketApi : TicketApi {
     }
 
     override suspend fun listar(solicitante: String?, responsable: String?): List<Ticket> {
+        if (sinServidor) throw java.io.IOException("Servidor apagado")
         return tickets.filter {
             (solicitante == null || it.solicitante == solicitante) &&
                     (responsable == null || it.responsable == responsable)

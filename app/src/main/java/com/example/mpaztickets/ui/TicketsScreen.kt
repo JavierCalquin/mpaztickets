@@ -35,6 +35,7 @@ fun TicketsScreen(
     else viewModel.todosLosTickets
     val todosLosTickets by ticketsFlow.collectAsState(initial = emptyList())
     val listaTickets = rol.filtrarTickets(todosLosTickets, nombreUsuario)
+    val sinConexion by viewModel.sinConexion.collectAsState()
 
     if (mostrarDialogoLogout) {
         AlertDialog(
@@ -107,6 +108,21 @@ fun TicketsScreen(
 
             ClimaCard()
             Spacer(modifier = Modifier.height(12.dp))
+            if (sinConexion) {
+                Card(
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.errorContainer
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "Sin conexion: mostrando tickets guardados en el telefono",
+                        modifier = Modifier.padding(12.dp),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+            }
 
             if (rol.puedeOrdenarPorPrioridad) {
                 Button(
