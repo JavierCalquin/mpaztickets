@@ -92,9 +92,9 @@ https://trello.com/invite/b/6ae16b3952a3171159b73c04/ATTId5f6450b3e597b616efea98
 
 La cobertura de la lógica (ViewModels, Repositories, validaciones y roles) supera el 90% de las líneas.
 
-![Tests](docs/evidencias/tests-57.png)
+<img src="docs/evidencias/tests-57.png" width="700">
 
-![Cobertura](docs/evidencias/cobertura.png)
+<img src="docs/evidencias/cobertura.png" width="700">
 
 ## APK firmado
 
@@ -102,7 +102,7 @@ La cobertura de la lógica (ViewModels, Repositories, validaciones y roles) supe
 - Keystore: `app/mpaz-release.jks` (alias `mpazkey`)
 - Configuración de firma: `app/build.gradle.kts`, en `signingConfigs` y `buildTypes > release`.
 
-![APK generado](docs/evidencias/apk-generado.png)
+<img src="docs/evidencias/apk-generado.png" width="500">
 
 ## Trabajo colaborativo
 
@@ -115,14 +115,15 @@ Cada funcionalidad se desarrolló en su propia rama y se integró a `master` con
 
 ## Evidencias
 
-![Login](docs/evidencias/login.png)
-
-![Panel Supervisor](docs/evidencias/panel-supervisor.png)
-
-![Tickets con clima](docs/evidencias/tickets-clima.png)
-
-![Sin conexión](docs/evidencias/sin-conexion.png)
-
-![Perfil](docs/evidencias/perfil.png)
-
-![Recuperar contraseña](docs/evidencias/recuperar.png)
+<table>
+  <tr>
+    <td align="center"><img src="docs/evidencias/login.png" width="220"><br>Login</td>
+    <td align="center"><img src="docs/evidencias/recuperar.png" width="220"><br>Recuperar contraseña</td>
+    <td align="center"><img src="docs/evidencias/perfil.png" width="220"><br>Perfil</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/evidencias/panel-supervisor.png" width="220"><br>Panel Supervisor</td>
+    <td align="center"><img src="docs/evidencias/tickets-clima.png" width="220"><br>Tickets con clima</td>
+    <td align="center"><img src="docs/evidencias/sin-conexion.png" width="220"><br>Sin conexión (Room)</td>
+  </tr>
+</table>
