@@ -16,6 +16,9 @@ import com.example.mpaztickets.validacion.validarCorreo
 import com.example.mpaztickets.validacion.validarObligatorio
 import kotlinx.coroutines.launch
 import com.example.mpaztickets.data.Usuario
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import com.example.mpaztickets.R
 
 @Composable
 fun LoginScreen(
@@ -43,6 +46,12 @@ fun LoginScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+        Image(
+            painter = painterResource(id = R.drawable.logo_mpaz),
+            contentDescription = "Logo MPAZ Ticket",
+            modifier = Modifier.size(96.dp)
+        )
+        Spacer(modifier = Modifier.height(8.dp))
         Text(text = "MPAZ Ticket", style = MaterialTheme.typography.headlineLarge)
         Text(text = "Inicio de sesion", style = MaterialTheme.typography.bodyLarge)
 
